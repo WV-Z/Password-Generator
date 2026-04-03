@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>密码生成器 - 安全密码创建工具</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔐 密码生成器</h1>
+            <p class="subtitle">生成安全、随机的强密码</p>
+        </div>
+        
+        <!-- 密码显示区域 -->
+        <div class="password-display">
+            <div class="password-output" id="passwordOutput">
+                <span id="passwordText">点击生成密码</span>
+            </div>
+            <button class="copy-btn" id="copyBtn" title="复制密码">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+            </button>
+        </div>
+        
+        <!-- 密码强度指示器 -->
+        <div class="strength-container">
+            <div class="strength-bar">
+                <div class="strength-fill" id="strengthFill"></div>
+            </div>
+            <div class="strength-info">
+                <span id="strengthText">强度：-</span>
+                <span id="strengthScore"></span>
+            </div>
+        </div>
+        
+        <!-- 生成按钮 -->
+        <button class="generate-btn" id="generateBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"/>
+            </svg>
+            生成密码
+        </button>
+        
+        <!-- 设置选项 -->
+        <div class="settings">
+            <h3>密码设置</h3>
+            
+            <!-- 密码长度 -->
+            <div class="setting-item">
+                <label>密码长度：<span id="lengthValue">16</span></label>
+                <input type="range" id="lengthSlider" min="4" max="50" value="16">
+                <div class="range-labels">
+                    <span>4</span>
+                    <span>20</span>
+                    <span>35</span>
+                    <span>50</span>
+                </div>
+            </div>
+            
+            <!-- 字符类型选项 -->
+            <div class="setting-item">
+                <label class="checkbox-label">
+                    <input type="checkbox" id="uppercase" checked>
+                    <span class="checkmark"></span>
+                    大写字母 (A-Z)
+                </label>
+                <label class="checkbox-label">
+                    <input type="checkbox" id="lowercase" checked>
+                    <span class="checkmark"></span>
+                    小写字母 (a-z)
+                </label>
+                <label class="checkbox-label">
+                    <input type="checkbox" id="numbers" checked>
+                    <span class="checkmark"></span>
+                    数字 (0-9)
+                </label>
+                <label class="checkbox-label">
+                    <input type="checkbox" id="symbols" checked>
+                    <span class="checkmark"></span>
+                    特殊符号 (!@#$%)
+                </label>
+            </div>
+            
+            <!-- 高级选项 -->
+            <div class="setting-item advanced">
+                <label class="checkbox-label">
+                    <input type="checkbox" id="excludeAmbiguous">
+                    <span class="checkmark"></span>
+                    排除易混淆字符 (l, 1, I, O, 0)
+                </label>
+            </div>
+        </div>
+        
+        <!-- 历史记录 -->
+        <div class="history-section">
+            <div class="history-header">
+                <h3>📋 历史记录</h3>
+                <button class="clear-btn" id="clearHistory">清空</button>
+            </div>
+            <div class="history-list" id="historyList">
+                <p class="empty-history">暂无历史记录</p>
+            </div>
+        </div>
+        
+        <!-- 安全提示 -->
+        <div class="security-tips">
+            <h3>💡 安全提示</h3>
+            <ul>
+                <li>密码长度建议至少 12 位</li>
+                <li>混合使用多种字符类型</li>
+                <li>不要在不同网站使用相同密码</li>
+                <li>定期更换重要账户密码</li>
+                <li>使用密码管理器保存密码</li>
+            </ul>
+        </div>
+    </div>
+    
+    <!-- 复制成功提示 -->
+    <div class="toast" id="toast">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+        <span>已复制到剪贴板</span>
+    </div>
+    
+    <script src="game.js"></script>
+</body>
+</html>
